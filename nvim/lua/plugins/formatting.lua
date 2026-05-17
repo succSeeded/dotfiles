@@ -6,7 +6,7 @@ return {
 			-- Map of filetype to formatters
 			formatters_by_ft = {
 				lua = { "stylua" },
-				python = { "ruff_format" },
+				python = { "ruff_format", "ruff_organize_imports", "ruff_fix" },
 				rust = { "rustfmt" },
 			},
 			-- Set this to change the default values when calling conform.format()
