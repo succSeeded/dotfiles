@@ -18,7 +18,7 @@ return {
 				"tinymist",
 				"stylua",
 			},
-			automatic_installation = true,
+			automatic_enable = true,
 		},
 	},
 }

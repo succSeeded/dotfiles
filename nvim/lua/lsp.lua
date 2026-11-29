@@ -1,8 +1,8 @@
 vim.lsp.enable({
 	"clangd",
 	"lua_ls",
-	"pyright",
-	"rust-analyzer",
+	"ruff",
+	"rust_analyzer",
 	"tinymist",
 })
 

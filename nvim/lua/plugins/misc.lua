@@ -6,7 +6,6 @@ return {
 		config = function()
 			require('mini.pick').setup()
 			require('mini.comment').setup()
-			require('mini.completion').setup()
 			require('mini.move').setup()
 			require('mini.clue').setup()
 			require('mini.git').setup()
