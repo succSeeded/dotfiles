@@ -1,0 +1,10 @@
+{
+  "agentMode": "",
+  "colorScheme": "dark",
+  "editorMode": "vim",
+  "enableTerminalSandbox": true,
+  "model": "Gemini 4 Neon (High)",
+  "notifications": true,
+  "trustedWorkspaces": [
+  ]
+}

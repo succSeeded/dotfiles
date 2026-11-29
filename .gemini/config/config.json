@@ -1,0 +1,14 @@
+{
+  "plugins": {
+    "swarm": {
+      "enabled": true
+    }
+  },
+  "sidecars": {
+  },
+  "userSettings": {
+    "permissionGrantsV2Migrated": true,
+    "remoteControlHostname": "defa-zero-quasar",
+    "sandboxEnabledAtV2Migration": false
+  }
+}
