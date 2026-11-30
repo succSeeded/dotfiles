@@ -1,43 +1,36 @@
-"$schema" = 'https://starship.rs/config-schema.json'
+# ~/.config/starship.toml
 
-format = """
-[╭─](bold 250)$directory\
-$git_branch\
-$git_status\
-$fill\
-$status\
-$python\
-$rust\
-$nodejs\
-$cpp\
-$sudo\
-$shell\
-$line_break\
-[╰─](bold 250)$character\
-"""
 add_newline = false
-
-[directory]
-format = '[   $path]($style)[ $read_only]($read_only_style) '
-style = 'bold 218'
-read_only_style = 'red'
-home_symbol = "~"
-truncation_symbol = '.../'
-truncation_length = 4
-read_only = '󰍁 '
-use_os_path_sep = true
-truncate_to_repo = true
-
-[git_branch]
+command_timeout = 100
 format = """
-[󰊤 ](bold 250)[ $symbol$branch(:$remote_name/$remote_branch)]($style)\
+$python$directory$git_branch$git_status$line_break[ > ](bold green)
 """
-#               |
-symbol = ' '
-style = 'bold 153'
-always_show_remote = false
-disabled = false
 
+# Drop ugly default prompt characters
+[character]
+success_symbol = ''
+error_symbol = ''
+
+# ---
+
+# Shows current directory
+[directory]
+truncation_length = 4
+truncation_symbol = '.../'
+truncate_to_repo = false
+home_symbol = '~'
+read_only = '  '
+style = 'bold blue'
+read_only_style = '197'
+format = '[$path]($style)[$read_only]($read_only_style) '
+
+# Shows current git branch
+[git_branch]
+format = '[@ $branch(:$remote_name/$remote_branch)]($style)'
+truncation_symbol = '.../'
+style = 'bold green'
+
+# Shows current git status
 [git_status]
 format = '( [\[$all_status$ahead_behind\]]($style) ) '
 style = 'bold red'
@@ -46,90 +39,30 @@ staged ='+'
 modified = '!'
 deleted = 'x'
 
-[fill]
-symbol = ' '
-style = 'bright-black'
-disabled = false
+# ---
 
-[status]
-# '[\[$symbol$common_meaning$signal_name$maybe_int\]]($style) '
-format = '$symbol'
-symbol = '[●\($status\)](bright-red) '
-success_symbol = '[●](green) '
-not_executable_symbol = '[⌽\($status\)](bright-red) '
-not_found_symbol = '[◎\($status\)](bright-red) '
-sigint_symbol = '[✶\($status\)](bright-red) '
-signal_symbol = '[✕\($status\)](bright-red) '
-recognize_signal_code = true
-map_symbol = true
-disabled = false
-
-[cmd_duration] #        |
-format = '[☗](bright-red)[ $duration]($style) '
-style = 'bold yellow'
-min_time = 2000
-show_milliseconds = false
+[vagrant]
 disabled = true
 
-[cpp]
-disabled = false
-format = '[$name $version]($style) '
+[docker_context]
+disabled = true
+
+[helm]
+disabled = true
 
 [python]
 format = '[$symbol${pyenv_prefix}(${version})(\($virtualenv\))]($style) '
 symbol = '󰌠 '
 style = 'bold bright-yellow'
-#detect_files = [['.python-version', 'Pipfile', '__init__.py', 'pyproject.toml', 'requirements.txt', 'setup.py', 'tox.ini', 'pixi.toml']]
+# detect_files = [['.python-version', 'Pipfile', '__init__.py', 'pyproject.toml', 'requirements.txt', 'setup.py', 'tox.ini', 'pixi.toml', 'poetry.lock', 'uv.lock']]
 version_format = '${major}.${minor}'
 disabled = false
 
-[rust]
-format = '[󱘗 $version](202 bold) '
-
-[aws]
-# 'on [$symbol($profile )(\($region\) )(\[$duration\] )]($style)'
-format = '[$symbol](bold green)[( $profile)]($style) '
-symbol = ' '
-style = 'bright-purple'
+[nodejs]
 disabled = true
 
-[sudo]
-#           |
-format = '[$symbol]($style)'
-symbol = ' '
-style = 'bold 9'
-allow_windows = true
-disabled = false
-
-[shell] #      _ |
-format = '[_ $indicator]($style) '
-style = 'bold 183'
-unknown_indicator = '???'
-powershell_indicator = 'pwsh'
-fish_indicator = 'fish'
-bash_indicator = 'bash'
-zsh_indicator = 'zsh'
-disabled = false
-
-[username]
-#           |
-format = '[](bold 250)[ $user]($style)'
-style_user = 'bold yellow'
-style_root = 'bold red'
-show_always = true
-
-[hostname]
-format = '[([ ]($style)$hostname)](bold bright-cyan)'
-ssh_symbol = '🌐 ' #   |
-style = 'bold green'
-ssh_only = true
-trim_at = ''
-aliases = { "loganmac.local" = "mac" }
+[ruby]
 disabled = true
 
-[character]
-format = '$symbol '
-success_symbol = '[](bold 250)'
-error_symbol = '[✘](bold red)'
-vimcmd_symbol = '[V](bold 250)'
-
+[terraform]
+disabled = true
